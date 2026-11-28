@@ -1109,7 +1109,7 @@
             const selIdx = getSelectedOptIdx(cIdx, iIdx);
             const activeOpt = item.opts[selIdx] || item.opts[0];
             const activeQty = getQty(item, selIdx);
-            const safeKey = getCartKey(item, selIdx).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const encodedKey = encodeURIComponent(getCartKey(item, selIdx));
             const showVeg = item.mixedDiet ? selIdx === 0 : item.isVeg;
             const delay = Math.min(idx * 22, 200);
 
@@ -1132,10 +1132,10 @@
                   <div class="shrink-0 flex flex-col items-end gap-1.5">
                     <span class="font-display font-black text-sm sm:text-base text-royalGold">₹${activeOpt[1]}</span>
                     ${activeQty > 0
-                      ? `<div class="inline-flex items-center gap-2 bg-royalGold text-obsidian rounded-full px-2 py-1 font-extrabold text-xs shadow-sm pop-tactile">
-                          <button type="button" onclick="window.swChg('${safeKey}', -1)" aria-label="Decrease" class="w-4 h-4 flex items-center justify-center">−</button>
-                          <span class="min-w-[12px] text-center">${activeQty}</span>
-                          <button type="button" onclick="window.swChg('${safeKey}', 1)" aria-label="Increase" class="w-4 h-4 flex items-center justify-center">+</button>
+                      ? `<div class="inline-flex items-center gap-1.5 bg-royalGold text-obsidian rounded-full px-1.5 py-0.5 font-extrabold text-xs shadow-sm pop-tactile">
+                          <button type="button" onclick="window.swChg('${encodedKey}', -1)" aria-label="Decrease" class="w-6 h-6 rounded-full hover:bg-obsidian/15 flex items-center justify-center text-sm leading-none">−</button>
+                          <span class="min-w-[16px] text-center">${activeQty}</span>
+                          <button type="button" onclick="window.swChg('${encodedKey}', 1)" aria-label="Increase" class="w-6 h-6 rounded-full hover:bg-obsidian/15 flex items-center justify-center text-sm leading-none">+</button>
                         </div>`
                       : `<button type="button" onclick="window.swAdd(${cIdx}, ${iIdx}, ${selIdx})" class="px-3.5 py-1 rounded-full bg-obsidian/70 text-royalGold border border-royalGold/45 font-bold text-[11px] sm:text-xs hover:bg-royalGold hover:text-obsidian active:scale-95 transition">
                           + Add
@@ -1264,7 +1264,11 @@
         showToast(`Added ${item.name}${item.opts.length > 1 ? ' (' + opt[0] + ')' : ''}`);
       }
 
-      function changeQty(key, delta) {
+      function changeQty(rawKey, delta) {
+        let key = rawKey;
+        if (!cart[key]) {
+          try { key = decodeURIComponent(rawKey); } catch (err) {}
+        }
         if (!cart[key]) return;
         cart[key].qty += delta;
         if (cart[key].qty <= 0) delete cart[key];
@@ -1283,7 +1287,7 @@
           const sub = it.price * it.qty;
           total += sub;
           count += it.qty;
-          const safeKey = k.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          const encodedKey = encodeURIComponent(k);
 
           html += `
             <div class="rounded-2xl bg-emeraldCard/90 border border-royalGold/20 p-3.5 flex items-center justify-between gap-3">
@@ -1292,9 +1296,9 @@
                 <div class="text-[11px] text-royalGold/90 mt-0.5">${it.variant ? it.variant + ' • ' : ''}₹${it.price} each</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="window.swChg('${safeKey}', -1)" class="w-7 h-7 rounded-full bg-obsidian border border-royalGold/50 text-royalGold font-black flex items-center justify-center hover:bg-royalGold hover:text-obsidian transition">−</button>
+                <button type="button" onclick="window.swChg('${encodedKey}', -1)" aria-label="Decrease quantity" class="w-8 h-8 rounded-full bg-obsidian border border-royalGold/50 text-royalGold font-black flex items-center justify-center hover:bg-royalGold hover:text-obsidian active:scale-95 transition">−</button>
                 <span class="w-5 text-center text-sm font-extrabold">${it.qty}</span>
-                <button type="button" onclick="window.swChg('${safeKey}', 1)" class="w-7 h-7 rounded-full bg-obsidian border border-royalGold/50 text-royalGold font-black flex items-center justify-center hover:bg-royalGold hover:text-obsidian transition">+</button>
+                <button type="button" onclick="window.swChg('${encodedKey}', 1)" aria-label="Increase quantity" class="w-8 h-8 rounded-full bg-obsidian border border-royalGold/50 text-royalGold font-black flex items-center justify-center hover:bg-royalGold hover:text-obsidian active:scale-95 transition">+</button>
               </div>
               <div class="font-display font-black text-sm text-royalGold min-w-[46px] text-right">₹${sub}</div>
             </div>
