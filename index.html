@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SHAWARMA WAY — Authentic Turkish &amp; Arabic Shawarma | MM Valley, Mumbra</title>
+
+  <!-- Tailwind CSS CDN for responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Elegant Ottoman Display, Arabic Calligraphy & Clean Body Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060c0b',
+            emeraldDeep: '#0a221f',
+            emeraldCard: '#0e2925',
+            royalGold: '#e5b94c',
+            amberGold: '#f7ca59',
+            crimsonSpice: '#c92a2a',
+            warmCream: '#f6efe2'
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            arabic: ['Amiri', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      background-color: #060c0b;
+      color: #f6efe2;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Islamic 8-Point Star (Rub el Hizb) Geometric Tile Background */
+    .islamic-pattern {
+      background-color: #060c0b;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e5b94c' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Crect x='22' y='22' width='20' height='20' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Pointed Ottoman Arch Frame */
+    .ottoman-arch {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    /* Gold Ornamental Shimmer Text */
+    .gold-gradient-text {
+      background: linear-gradient(120deg, #b88728 0%, #f7d774 40%, #fff1b8 55%, #d4a030 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Infinite Marquee Animation */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Turkish Hanging Lantern Sway */
+    .lantern-sway {
+      transform-origin: top center;
+      animation: swayLantern 4.8s ease-in-out infinite;
+    }
+    @keyframes swayLantern {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    /* Lantern Candle Warm Flicker */
+    .lantern-glow {
+      animation: glowPulse 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse {
+      0% { opacity: 0.55; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Floating Charcoal Embers */
+    .ember {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffe58f 0%, #f59e0b 60%, transparent 100%);
+      pointer-events: none;
+      animation: floatEmber 6s linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatEmber {
+      0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-180px) translateX(26px) scale(0.1); opacity: 0; }
+    }
+
+    /* Cart Badge Bounce when Item Added */
+    .cart-pop {
+      animation: popScale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Drawer Smooth Slide */
+    #cart-drawer {
+      transition: opacity 0.25s ease;
+    }
+    #cart-panel {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cart-drawer.open #cart-panel {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="islamic-pattern font-sans antialiased selection:bg-royalGold selection:text-obsidian">
+
+  <!-- =======================================================================
+       TOP STICKY ROYAL NAVIGATION BAR
+       ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-royalGold/25">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button type="button" onclick="switchPage('home')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-royalGold to-amber-600 p-[2px] shadow-lg shadow-royalGold/20 shrink-0">
+          <div class="w-full h-full rounded-full bg-emeraldDeep flex items-center justify-center font-arabic text-royalGold text-lg font-bold">ش</div>
+        </div>
+        <div>
+          <span class="font-display text-base sm:text-lg font-black tracking-wider gold-gradient-text block leading-none">SHAWARMA WAY</span>
+          <span class="text-[10px] sm:text-[11px] text-warmCream/65 tracking-widest uppercase">MM Valley • Mumbra</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+        <button type="button" data-nav="home" onclick="switchPage('home')" class="nav-pill px-3.5 py-2 rounded-full transition-colors text-royalGold bg-royalGold/15">Full Menu</button>
+        <button type="button" data-nav="nutrition" onclick="switchPage('nutrition')" class="nav-pill px-3.5 py-2 rounded-full transition-colors text-warmCream/80 hover:text-royalGold">Protein &amp; Nutrition</button>
+      </nav>
+
+      <!-- Right Action: Live Halal + Cart Button -->
+      <div class="flex items-center gap-2.5">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emeraldDeep border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">
+          <span>☪</span> 100% Zabiha Halal
+        </span>
+        <button id="header-cart-btn" type="button" onclick="openCart()" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-extrabold text-xs sm:text-sm shadow-lg shadow-royalGold/25 hover:brightness-110 active:scale-95 transition">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="header-cart-count" class="min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-royalGold text-[11px] font-black flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-Navigation Strip -->
+    <div class="lg:hidden border-t border-royalGold/15 bg-emeraldDeep/70 px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button type="button" data-nav="home" onclick="switchPage('home')" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition text-obsidian bg-royalGold">🌯 Full Menu</button>
+      <button type="button" data-nav="nutrition" onclick="switchPage('nutrition')" class="nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition text-warmCream/80 bg-white/5 border border-royalGold/20">💪 Protein &amp; Nutrition</button>
+      <a href="#menu-anchor" onclick="switchPage('home')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold text-royalGold bg-royalGold/10 border border-royalGold/30">🔥 Order Now</a>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       PAGE 1: HOME & FULL INTERACTIVE MENU
+       ======================================================================= -->
+  <main id="page-home" class="page-view">
+
+    <!-- ROYAL TURKISH & ARABIC HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-royalGold/20 bg-gradient-to-b from-emeraldDeep/90 via-obsidian/95 to-obsidian">
+      <!-- Decorative Swaying Turkish Brass Lanterns -->
+      <svg class="hidden md:block absolute top-0 left-8 w-16 h-36 lantern-sway opacity-80 pointer-events-none" viewBox="0 0 64 150" fill="none" aria-hidden="true">
+        <line x1="32" y1="0" x2="32" y2="42" stroke="#e5b94c" stroke-width="2" />
+        <path d="M20 50 Q32 34 44 50 Z" fill="#e5b94c" />
+        <rect x="18" y="50" width="28" height="46" rx="10" fill="#0e2925" stroke="#e5b94c" stroke-width="2" />
+        <ellipse class="lantern-glow" cx="32" cy="73" rx="9" ry="15" fill="#fbbf24" />
+        <path d="M22 96 L32 114 L42 96 Z" fill="#e5b94c" />
+        <circle cx="32" cy="118" r="3" fill="#e5b94c" />
+      </svg>
+
+      <svg class="hidden md:block absolute top-0 right-8 w-16 h-40 lantern-sway opacity-80 pointer-events-none" style="animation-delay: -1.8s;" viewBox="0 0 64 160" fill="none" aria-hidden="true">
+        <line x1="32" y1="0" x2="32" y2="50" stroke="#e5b94c" stroke-width="2" />
+        <path d="M20 58 Q32 42 44 58 Z" fill="#e5b94c" />
+        <rect x="18" y="58" width="28" height="46" rx="10" fill="#0e2925" stroke="#e5b94c" stroke-width="2" />
+        <ellipse class="lantern-glow" cx="32" cy="81" rx="9" ry="15" fill="#fbbf24" />
+        <path d="M22 104 L32 122 L42 104 Z" fill="#e5b94c" />
+        <circle cx="32" cy="126" r="3" fill="#e5b94c" />
+      </svg>
+
+      <!-- Ambient Charcoal Embers -->
+      <span class="ember" style="left: 14%; bottom: 10%; animation-delay: 0s;"></span>
+      <span class="ember" style="left: 38%; bottom: 6%; animation-delay: 1.8s;"></span>
+      <span class="ember" style="left: 68%; bottom: 12%; animation-delay: 3.2s;"></span>
+      <span class="ember" style="left: 84%; bottom: 8%; animation-delay: 4.5s;"></span>
+
+      <div class="max-w-6xl mx-auto px-4 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+          <!-- Live Status & Halal Badges -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldCard border border-royalGold/35 text-xs font-bold text-warmCream">
+              <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="live-status-text">Open 4:00 PM – 12:00 AM IST</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-royalGold/15 border border-royalGold/40 text-royalGold text-xs font-extrabold">
+              حلال ١٠٠٪ • ZABIHA HALAL
+            </span>
+          </div>
+
+          <p class="font-arabic text-2xl sm:text-3xl text-royalGold/95 leading-none">أهلاً وسهلاً في شاورما واي</p>
+
+          <h1 class="font-display text-4xl sm:text-6xl font-black tracking-tight leading-[1.06]">
+            <span class="gold-gradient-text">ROYAL TURKISH</span><br />
+            <span class="text-warmCream">&amp; ARABIC SHAWARMA</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-warmCream/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Slow-roasted on vertical charcoal flames, shaved wafer-thin, and rolled to order with house-whipped Lebanese garlic toum, crisp pickles &amp; molten cheese. Serving <strong class="text-royalGold">MM Valley, Mumbra</strong> fresh every evening.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#menu-anchor" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black text-sm shadow-xl shadow-royalGold/25 hover:brightness-110 active:scale-95 transition">
+              🌯 Explore 58-Item Menu
+            </a>
+            <button type="button" onclick="switchPage('nutrition')" class="px-6 py-3.5 rounded-full bg-emeraldCard border border-royalGold/40 text-royalGold font-extrabold text-sm hover:bg-royalGold/15 active:scale-95 transition">
+              💪 Protein &amp; Nutrition
+            </button>
+          </div>
+
+          <!-- Quick Trust Metrics -->
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 pt-3">
+            <div class="rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-3 text-center">
+              <div class="font-display text-xl sm:text-2xl font-black text-royalGold">21+</div>
+              <div class="text-[10px] sm:text-xs text-warmCream/65 uppercase tracking-wider">Shawarmas</div>
+            </div>
+            <div class="rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-3 text-center">
+              <div class="font-display text-xl sm:text-2xl font-black text-royalGold">18+</div>
+              <div class="text-[10px] sm:text-xs text-warmCream/65 uppercase tracking-wider">Arab Spices</div>
+            </div>
+            <div class="rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-3 text-center">
+              <div class="font-display text-xl sm:text-2xl font-black text-royalGold">100%</div>
+              <div class="text-[10px] sm:text-xs text-warmCream/65 uppercase tracking-wider">Halal Fresh</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Real Shawarma Photo inside Ottoman Arch -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[330px] sm:max-w-[360px]">
+            <div class="ottoman-arch p-2.5 bg-gradient-to-b from-royalGold/60 via-royalGold/25 to-emeraldCard border border-royalGold/50 shadow-2xl shadow-black/70">
+              <div class="ottoman-arch overflow-hidden relative aspect-[4/5] bg-emeraldDeep">
+                <img
+                  src="https://images.unsplash.com/photo-1662116765994-1e3046279991?auto=format&fit=crop&w=900&q=80"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=80';"
+                  alt="Authentic Turkish & Arabic Flame-Roasted Chicken Shawarma Wrap"
+                  class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-obsidian/25"></div>
+                <div class="absolute bottom-4 inset-x-4 text-center">
+                  <span class="inline-block px-3 py-1 rounded-full bg-royalGold text-obsidian text-[10px] font-black uppercase tracking-widest mb-1.5">Signature Flame-Roasted</span>
+                  <div class="font-display text-lg font-black text-warmCream leading-tight">SHAWARMA WAY SPECIAL</div>
+                  <div class="text-xs text-royalGold font-bold">6" • 8" • Soft Rumali Roti</div>
+                </div>
+              </div>
+            </div>
+            <!-- Floating Price Badge -->
+            <div class="absolute -bottom-3 -left-3 sm:-left-5 px-4 py-2.5 rounded-2xl bg-obsidian/95 border border-royalGold/60 shadow-xl">
+              <span class="block text-[10px] uppercase tracking-widest text-warmCream/60 font-bold">Starts From</span>
+              <span class="font-display text-xl font-black text-royalGold">₹70/-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE SPICE & FLAVOR MARQUEE -->
+    <div class="overflow-hidden border-b border-royalGold/30 bg-royalGold text-obsidian py-2.5 select-none">
+      <div class="marquee-track font-display text-xs sm:text-sm font-black uppercase tracking-widest">
+        <span class="px-6">🔥 100% ZABIHA HALAL</span>
+        <span class="px-6">🌯 FRESHLY SHAVED OFF THE SPIT</span>
+        <span class="px-6">🧄 HOUSE-WHIPPED LEBANESE TOUM</span>
+        <span class="px-6">🧀 MOLTEN CHEESE BURST</span>
+        <span class="px-6">🥗 180G HIGH-PROTEIN SALADS</span>
+        <span class="px-6">📍 MM VALLEY, MUMBRA</span>
+        <span class="px-6">🔥 100% ZABIHA HALAL</span>
+        <span class="px-6">🌯 FRESHLY SHAVED OFF THE SPIT</span>
+        <span class="px-6">🧄 HOUSE-WHIPPED LEBANESE TOUM</span>
+        <span class="px-6">🧀 MOLTEN CHEESE BURST</span>
+        <span class="px-6">🥗 180G HIGH-PROTEIN SALADS</span>
+        <span class="px-6">📍 MM VALLEY, MUMBRA</span>
+      </div>
+    </div>
+
+    <!-- BESTSELLERS HORIZONTAL RAIL -->
+    <section class="max-w-6xl mx-auto px-4 pt-12 pb-6 reveal">
+      <div class="flex items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="font-arabic text-lg text-royalGold block leading-none mb-1">الأكثر مبيعاً</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-black text-warmCream">MUMBRA'S <span class="text-royalGold">BESTSELLERS</span></h2>
+        </div>
+        <span class="text-xs text-warmCream/60 hidden sm:inline">Swipe or scroll →</span>
+      </div>
+      <div id="bestseller-rail" class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar"></div>
+    </section>
+
+    <!-- FEATURED INSTAGRAM REEL HIGHLIGHT -->
+    <section id="reel-highlight" class="max-w-6xl mx-auto px-4 py-8 reveal">
+      <div class="rounded-3xl bg-gradient-to-br from-emeraldDeep via-emeraldCard/90 to-obsidian border border-royalGold/35 p-5 sm:p-8 shadow-2xl shadow-black/60 relative overflow-hidden">
+        <!-- Subtle Ambient Glow -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-royalGold/10 blur-3xl"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left / Top: Embedded Instagram Reel in Royal Gold Frame -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-[330px] rounded-[28px] p-2 bg-gradient-to-b from-royalGold/60 via-royalGold/25 to-emeraldDeep border border-royalGold/50 shadow-2xl shadow-black/70">
+              <div class="rounded-[22px] overflow-hidden bg-black relative">
+                <iframe
+                  src="https://www.instagram.com/reel/Dfo6HohMuOr/embed/"
+                  title="Shawarma Way Instagram Reel Highlight"
+                  class="w-full h-[520px] sm:h-[560px] border-0 block bg-black"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen
+                  scrolling="no"
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right / Bottom: Highlight Copy & Actions -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royalGold/15 border border-royalGold/40 text-royalGold text-xs font-extrabold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-crimsonSpice animate-pulse"></span>
+              Featured Instagram Reel
+            </div>
+
+            <div>
+              <span class="font-arabic text-2xl text-royalGold block leading-none mb-1.5">شاهد التحضير المباشر</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-black text-warmCream leading-tight">
+                THE SIZZLE, THE SLICE, <span class="gold-gradient-text">THE ROLL</span>
+              </h2>
+            </div>
+
+            <p class="text-sm sm:text-base text-warmCream/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              See how we carve juicy, flame-kissed Halal chicken straight off the vertical spit and load every wrap with our signature sauces right here at <strong class="text-royalGold">Shawarma Way, MM Valley</strong>.
+            </p>
+
+            <!-- Quick Vibe Chips -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs font-bold">
+              <span class="px-3.5 py-2 rounded-xl bg-obsidian/70 border border-royalGold/25 text-warmCream/90">🔥 Live Charcoal Spit</span>
+              <span class="px-3.5 py-2 rounded-xl bg-obsidian/70 border border-royalGold/25 text-warmCream/90">🧄 House Garlic Toum</span>
+              <span class="px-3.5 py-2 rounded-xl bg-obsidian/70 border border-royalGold/25 text-warmCream/90">🌯 Rolled Hot to Order</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <a
+                href="https://www.instagram.com/reel/Dfo6HohMuOr/?bqrl=MTBzanVscnZpODM2Zg=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-6 py-3.5 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-extrabold text-sm shadow-lg shadow-rose-500/25 hover:brightness-110 active:scale-95 transition inline-flex items-center gap-2 no-underline"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Watch Full Reel on Instagram</span>
+              </a>
+              <a
+                href="#menu-anchor"
+                class="px-6 py-3.5 rounded-full bg-royalGold text-obsidian font-black text-sm hover:brightness-110 active:scale-95 transition no-underline shadow-lg shadow-royalGold/20"
+              >
+                🌯 Order From Menu →
+              </a>
+            </div>
+
+            <p class="text-[11px] text-warmCream/50">
+              Note: Make sure the Instagram account is set to Public with embeds enabled so the video plays directly inside the page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ROYAL BRAND PILLARS (Compact 2x2 Mobile Grid) -->
+    <section class="max-w-6xl mx-auto px-4 py-4 sm:py-6 reveal">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div class="rounded-xl sm:rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-3 sm:p-4 flex items-start gap-2.5">
+          <span class="text-lg sm:text-xl shrink-0 leading-none mt-0.5">☪️</span>
+          <div class="min-w-0">
+            <h3 class="font-display font-bold text-[11px] sm:text-xs text-royalGold uppercase tracking-wide leading-tight">100% Zabiha Halal</h3>
+            <p class="text-[11px] text-warmCream/70 leading-snug mt-1">Fresh daily Halal sourcing in Mumbra.</p>
+          </div>
+        </div>
+        <div class="rounded-xl sm:rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-3 sm:p-4 flex items-start gap-2.5">
+          <span class="text-lg sm:text-xl shrink-0 leading-none mt-0.5">🔥</span>
+          <div class="min-w-0">
+            <h3 class="font-display font-bold text-[11px] sm:text-xs text-royalGold uppercase tracking-wide leading-tight">18-Spice Marinade</h3>
+            <p class="text-[11px] text-warmCream/70 leading-snug mt-1">Overnight Arabian spices, slow spit-roasted.</p>
+          </div>
+        </div>
+        <div class="rounded-xl sm:rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-3 sm:p-4 flex items-start gap-2.5">
+          <span class="text-lg sm:text-xl shrink-0 leading-none mt-0.5">🧄</span>
+          <div class="min-w-0">
+            <h3 class="font-display font-bold text-[11px] sm:text-xs text-royalGold uppercase tracking-wide leading-tight">In-House Sauces</h3>
+            <p class="text-[11px] text-warmCream/70 leading-snug mt-1">Fresh garlic toum, chipotle &amp; peri peri.</p>
+          </div>
+        </div>
+        <div class="rounded-xl sm:rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-3 sm:p-4 flex items-start gap-2.5">
+          <span class="text-lg sm:text-xl shrink-0 leading-none mt-0.5">⚡</span>
+          <div class="min-w-0">
+            <h3 class="font-display font-bold text-[11px] sm:text-xs text-royalGold uppercase tracking-wide leading-tight">Fast WhatsApp Order</h3>
+            <p class="text-[11px] text-warmCream/70 leading-snug mt-1">Customize &amp; order in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         FULL 58-ITEM INTERACTIVE MENU SECTION
+         ======================================================================= -->
+    <section id="menu-anchor" class="max-w-6xl mx-auto px-4 py-10">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="font-arabic text-2xl text-royalGold block mb-1">قائمة الطعام الملكية</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black gold-gradient-text">THE FULL ROYAL MENU</h2>
+        <p class="text-xs sm:text-sm text-warmCream/70 mt-2">Select your wrap size (6", 8", Rumali) or Veg/Non-Veg option and tap <strong>+ Add</strong> to build your order.</p>
+      </div>
+
+      <!-- Sticky Search & Category Filter Bar -->
+      <div class="sticky top-[104px] lg:top-[68px] z-30 bg-obsidian/95 backdrop-blur-md py-3 px-3 -mx-3 rounded-2xl border border-royalGold/20 mb-8 space-y-3 shadow-xl shadow-black/50">
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-royalGold/80 text-sm">🔍</span>
+          <input
+            type="search"
+            id="menu-search"
+            oninput="renderMenu()"
+            placeholder="Search Shawarma, Cheese, Arabic, Platter, Salad, Fries..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-emeraldDeep border border-royalGold/30 text-sm text-warmCream placeholder-warmCream/45 focus:outline-none focus:border-royalGold transition"
+          />
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-cat="all" onclick="setCategory('all')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold bg-royalGold text-obsidian transition">All (58)</button>
+          <button type="button" data-cat="Shawarma" onclick="setCategory('Shawarma')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 hover:border-royalGold transition">🌯 Shawarma (22)</button>
+          <button type="button" data-cat="Chicken Health Salad" onclick="setCategory('Chicken Health Salad')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 hover:border-royalGold transition">🥗 Health Salads (14)</button>
+          <button type="button" data-cat="Shawarma Platter" onclick="setCategory('Shawarma Platter')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 hover:border-royalGold transition">🍽️ Platters (13)</button>
+          <button type="button" data-cat="Fries" onclick="setCategory('Fries')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 hover:border-royalGold transition">🍟 Fries (9)</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Menu Items Container -->
+      <div id="menu-container" class="space-y-12"></div>
+    </section>
+
+    <!-- PROTEIN & NUTRITION SPOTLIGHT BANNER -->
+    <section class="max-w-6xl mx-auto px-4 py-8 reveal">
+      <div class="rounded-3xl bg-gradient-to-r from-emeraldDeep via-emeraldCard to-obsidian border border-royalGold/35 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider mb-2">💪 Fitness &amp; Gym Friendly</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-black text-warmCream">TRACK YOUR <span class="text-royalGold">PROTEIN &amp; MACROS</span></h3>
+          <p class="text-xs sm:text-sm text-warmCream/75 mt-1.5 max-w-xl">Check approximate protein, calories, carbs &amp; fats for our 180g Chicken Protein Salad, Loaded Only Chicken Shawarma, Arabic Platter, and Veg Falafel.</p>
+        </div>
+        <button type="button" onclick="switchPage('nutrition')" class="shrink-0 px-6 py-3.5 rounded-full bg-royalGold text-obsidian font-black text-sm hover:brightness-110 active:scale-95 transition shadow-lg shadow-royalGold/20">
+          Open Macro Calculator →
+        </button>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS (MUMBRA) -->
+    <section class="max-w-6xl mx-auto px-4 py-10 reveal">
+      <div class="text-center mb-8">
+        <span class="font-arabic text-xl text-royalGold block mb-1">آراء عملائنا</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-warmCream">LOVED BY <span class="text-royalGold">MUMBRA FOODIES</span></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-5 space-y-3">
+          <div class="text-royalGold text-sm tracking-widest">★★★★★</div>
+          <p class="text-xs sm:text-sm text-warmCream/80 italic leading-relaxed">“Best Rumali Shawarma in MM Valley! The Shawarma Way Special is super juicy and their garlic toum tastes just like authentic Arabian shawarma.”</p>
+          <div class="text-xs font-bold text-royalGold">— Zaid Khan • MM Valley</div>
+        </div>
+        <div class="rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-5 space-y-3">
+          <div class="text-royalGold text-sm tracking-widest">★★★★★</div>
+          <p class="text-xs sm:text-sm text-warmCream/80 italic leading-relaxed">“I order the 180g Chicken Protein Salad after gym every evening. Clean, fresh, filling, and 100% Halal. Totally worth ₹180!”</p>
+          <div class="text-xs font-bold text-royalGold">— Farhan Shaikh • Mumbra</div>
+        </div>
+        <div class="rounded-2xl bg-emeraldCard/80 border border-royalGold/20 p-5 space-y-3">
+          <div class="text-royalGold text-sm tracking-widest">★★★★★</div>
+          <p class="text-xs sm:text-sm text-warmCream/80 italic leading-relaxed">“Turkish Zaatar Platter and Overloaded Non-Veg Fries are our family weekend favorite. Generous portions and super fast WhatsApp delivery.”</p>
+          <div class="text-xs font-bold text-royalGold">— Ayesha Ansari • Kausa</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       PAGE 2: PROTEIN & NUTRITION GUIDE
+       ======================================================================= -->
+  <section id="page-nutrition" class="page-view hidden max-w-4xl mx-auto px-4 py-10 pb-24 space-y-8">
+    <div class="flex items-center justify-between">
+      <button type="button" onclick="switchPage('home')" class="inline-flex items-center gap-1.5 text-sm font-bold text-royalGold hover:underline">← Back to Full Menu</button>
+      <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">💪 Smart Halal Fuel</span>
+    </div>
+
+    <div class="text-center space-y-2">
+      <span class="font-arabic text-2xl text-royalGold block">التغذية والبروتين</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-black gold-gradient-text">PROTEIN &amp; NUTRITION GUIDE</h1>
+      <p class="text-xs sm:text-sm text-warmCream/75 max-w-xl mx-auto">Flame-roasted vertical spit chicken naturally lets excess fat drip away while locking in lean protein. Pick a meal below to inspect its estimated macros.</p>
+    </div>
+
+    <!-- Interactive Meal Macro Estimator -->
+    <div class="rounded-3xl bg-emeraldCard/90 border border-royalGold/35 p-5 sm:p-7 space-y-5 shadow-2xl">
+      <h2 class="font-display text-lg font-bold text-royalGold uppercase tracking-wider text-center">Interactive Meal Macro Estimator</h2>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" data-macro="proteinSalad" onclick="showMacros('proteinSalad')" class="macro-tab px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-royalGold text-obsidian transition">180g Protein Salad</button>
+        <button type="button" data-macro="classic6" onclick="showMacros('classic6')" class="macro-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-obsidian/70 text-warmCream/80 border border-royalGold/25 transition">Classic 6" Wrap</button>
+        <button type="button" data-macro="loadedChicken" onclick="showMacros('loadedChicken')" class="macro-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-obsidian/70 text-warmCream/80 border border-royalGold/25 transition">Loaded Only Chicken</button>
+        <button type="button" data-macro="arabicPlatter" onclick="showMacros('arabicPlatter')" class="macro-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-obsidian/70 text-warmCream/80 border border-royalGold/25 transition">Arabic Platter</button>
+        <button type="button" data-macro="vegFalafel" onclick="showMacros('vegFalafel')" class="macro-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-obsidian/70 text-warmCream/80 border border-royalGold/25 transition">Veg Falafel Wrap</button>
+      </div>
+
+      <div id="macro-display" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <p id="macro-tip" class="rounded-2xl bg-obsidian/60 border border-royalGold/20 p-4 text-xs sm:text-sm text-warmCream/85 leading-relaxed text-center"></p>
+    </div>
+
+    <!-- Ingredient Nutritional Breakdown Table -->
+    <div class="rounded-3xl bg-emeraldCard/80 border border-royalGold/25 overflow-hidden">
+      <div class="p-5 border-b border-royalGold/20">
+        <h3 class="font-display text-lg font-bold text-royalGold uppercase">What's Inside Your Shawarma</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-obsidian/70 text-royalGold uppercase text-[11px]">
+            <tr>
+              <th class="p-4">Ingredient</th>
+              <th class="p-4">Primary Benefit</th>
+              <th class="p-4">Smart Ordering Tip</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-royalGold/15 text-warmCream/85">
+            <tr>
+              <td class="p-4 font-bold text-warmCream">Spit-Roasted Chicken</td>
+              <td class="p-4">~26–30g lean protein per 100g cooked, Vitamin B6 &amp; Niacin</td>
+              <td class="p-4 text-emerald-300">Choose 180g Protein Salad or Add Extra Chicken (+₹40)</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-warmCream">Hummus &amp; Falafel</td>
+              <td class="p-4">Plant protein, chickpea fibre, iron &amp; healthy sesame fats</td>
+              <td class="p-4 text-emerald-300">Try Hummus Chicken Salad or Veg Falafel Shawarma</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-warmCream">Crisp Veggies &amp; Pickles</td>
+              <td class="p-4">Antioxidants, gut-friendly crunch &amp; low-calorie volume</td>
+              <td class="p-4 text-emerald-300">Ask for extra pickles &amp; fresh greens in your order note</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-warmCream">Khubz / Rumali Roti</td>
+              <td class="p-4">Quick-digesting energy carbs for post-work or post-gym</td>
+              <td class="p-4 text-emerald-300">Pick Rumali for thinner bread or Diet Salad for low-carb</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="text-center space-y-3">
+      <p class="text-[11px] text-warmCream/50">Note: Nutrition values are general estimates based on standard ingredients and may vary slightly with custom sauces or cheese add-ons.</p>
+      <button type="button" onclick="switchPage('home')" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black text-sm shadow-lg shadow-royalGold/25 hover:brightness-110 transition">
+        🌯 Order Your Meal Now
+      </button>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       PAGE 3: DEDICATED ORDER CONFIRMATION PAGE (WITH PNG ROYAL BILL)
+       ======================================================================= -->
+  <section id="page-order-confirm" class="page-view hidden max-w-xl mx-auto px-4 py-8 sm:py-10 pb-24">
+    <div class="flex items-center justify-between gap-3 mb-5">
+      <button type="button" onclick="editOrderAgain()" class="inline-flex items-center gap-1.5 text-sm font-bold text-royalGold hover:underline">← Edit Cart &amp; Details</button>
+      <span id="receipt-order-id" class="px-3 py-1 rounded-full bg-royalGold/15 border border-royalGold/40 font-display text-xs font-black text-royalGold">#SW-0000</span>
+    </div>
+
+    <div class="rounded-3xl bg-gradient-to-b from-emeraldDeep via-emeraldCard/90 to-obsidian border border-royalGold/35 p-5 sm:p-6 shadow-2xl space-y-5">
+      <div class="text-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold uppercase tracking-widest mb-2">✓ Order Confirmed &amp; Bill Ready</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-black gold-gradient-text">YOUR ORDER RECEIPT</h1>
+        <p class="text-xs sm:text-sm text-warmCream/70 mt-1">Send your complete order directly to <strong>+91 8433601798</strong> on WhatsApp</p>
+      </div>
+
+      <!-- Auto-Generated Royal Order Receipt PNG Screenshot Preview -->
+      <div class="rounded-2xl overflow-hidden border border-royalGold/40 bg-obsidian shadow-2xl">
+        <img id="receipt-preview-img" src="" alt="Shawarma Way Royal Order Bill Screenshot" class="w-full h-auto block" />
+      </div>
+
+      <!-- Direct Shop WhatsApp Number Bar -->
+      <div class="rounded-2xl bg-obsidian/70 border border-royalGold/30 px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <span class="block text-[10px] uppercase tracking-widest text-warmCream/55 font-bold">Shawarma Way WhatsApp</span>
+          <span class="font-display text-base sm:text-lg font-black text-royalGold tracking-wide">+91 8433601798</span>
+        </div>
+        <button type="button" onclick="copyWaNumber()" class="shrink-0 px-3.5 py-2 rounded-xl bg-royalGold/15 border border-royalGold/40 text-royalGold text-xs font-extrabold hover:bg-royalGold hover:text-obsidian transition">📋 Copy No.</button>
+      </div>
+
+      <!-- Checkout Action Buttons -->
+      <div class="space-y-3 pt-1">
+        <!-- 1st (Primary): 1-Tap Complete Itemized Order on WhatsApp -->
+        <a id="wa-direct-link" href="https://api.whatsapp.com/send?phone=918433601798" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-5 rounded-2xl bg-[#25d366] text-obsidian font-black text-sm sm:text-base flex items-center justify-center gap-2.5 hover:brightness-110 active:scale-[0.98] transition shadow-xl shadow-emerald-500/25 no-underline">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.812 14.125c-.25.703-1.438 1.344-1.984 1.422-.5.078-1.141.109-1.844-.109-.438-.141-1-.328-1.719-.641-3.016-1.312-4.984-4.359-5.141-4.562-.141-.203-1.219-1.625-1.219-3.109s.766-2.203 1.047-2.5c.281-.297.609-.375.812-.375h.594c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.312.5-.156.172-.328.391-.469.516-.156.156-.312.328-.141.641.188.312.812 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.562.312.156.5.141.688-.078.188-.219.781-.922.984-1.234.203-.312.422-.266.703-.156.281.109 1.781.844 2.094 1 .312.156.516.234.594.359.078.141.078.797-.172 1.5z"/></svg>
+          <span>Send Complete Order on WhatsApp</span>
+        </a>
+
+        <!-- 2nd: Copy/Save Bill Image & Open WhatsApp -->
+        <a id="wa-img-link" href="https://api.whatsapp.com/send?phone=918433601798" target="_blank" rel="noopener noreferrer" onclick="prepareBillImageForWhatsApp()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black text-xs sm:text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-royalGold/20 no-underline">
+          <span>📸 Copy / Save Bill Image &amp; Open WhatsApp</span>
+        </a>
+
+        <!-- 3rd: Save PNG & Native Share Image -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="downloadReceiptImage()" class="py-3 rounded-xl bg-white/5 border border-royalGold/35 text-royalGold font-bold text-xs sm:text-sm hover:bg-royalGold/15 transition">💾 Save Bill PNG</button>
+          <button type="button" onclick="shareReceiptImage()" class="py-3 rounded-xl bg-white/5 border border-royalGold/35 text-royalGold font-bold text-xs sm:text-sm hover:bg-royalGold/15 transition">📤 Share Image</button>
+        </div>
+
+        <!-- 4th: Copy Order Text & Back to Menu -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="copyOrderText()" class="py-3 rounded-xl bg-white/5 border border-white/15 text-warmCream/85 font-bold text-xs sm:text-sm hover:bg-white/10 transition">📋 Copy Order Text</button>
+          <button type="button" onclick="switchPage('home')" class="py-3 rounded-xl bg-white/5 border border-white/15 text-warmCream/85 font-bold text-xs sm:text-sm hover:bg-white/10 transition">🌯 Back to Menu</button>
+        </div>
+
+        <p class="text-[11px] text-center text-warmCream/55 pt-1 leading-relaxed">
+          Tip: WhatsApp links only pre-fill text automatically. Tap <strong>Send Complete Order</strong> for instant 1-tap ordering, or paste/attach the saved bill PNG inside WhatsApp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ROYAL FOOTER
+       ======================================================================= -->
+  <footer class="border-t border-royalGold/25 bg-black/90 text-center py-10 px-4 pb-24 sm:pb-12">
+    <div class="max-w-5xl mx-auto space-y-4">
+      <div class="font-arabic text-2xl text-royalGold">شاورما واي • حلال ١٠٠٪</div>
+      <div class="font-display text-2xl font-black gold-gradient-text tracking-widest">SHAWARMA WAY</div>
+      <p class="text-xs sm:text-sm text-warmCream/70 max-w-md mx-auto">
+        Authentic Turkish &amp; Arabic Flame-Roasted Shawarma, High-Protein Salads, Royal Platters &amp; Loaded Fries at <strong>MM Valley, Mumbra</strong>.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-royalGold pt-1">
+        <button type="button" onclick="switchPage('home')" class="hover:underline">Full Menu</button>
+        <span class="text-royalGold/40">•</span>
+        <button type="button" onclick="switchPage('nutrition')" class="hover:underline">Protein &amp; Nutrition</button>
+        <span class="text-royalGold/40">•</span>
+        <a href="https://api.whatsapp.com/send?phone=918433601798" target="_blank" rel="noopener noreferrer" class="hover:underline">WhatsApp: +91 8433601798</a>
+      </div>
+      <p class="text-[11px] text-warmCream/45 pt-3 border-t border-royalGold/10">
+        &copy; 2026 Shawarma Way — MM Valley, Mumbra, Thane – 400612. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       STICKY MOBILE FLOATING CART BAR
+       ======================================================================= -->
+  <div id="floating-cart-bar" class="hidden fixed bottom-4 inset-x-4 z-40 max-w-md mx-auto">
+    <button type="button" onclick="openCart()" class="w-full px-5 py-3.5 rounded-2xl bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black shadow-2xl shadow-black/70 border border-yellow-200/70 flex items-center justify-between active:scale-[0.98] transition">
+      <div class="flex items-center gap-2.5">
+        <span id="float-count" class="min-w-[26px] h-[26px] px-1.5 rounded-full bg-obsidian text-royalGold text-xs font-black flex items-center justify-center">0</span>
+        <span class="text-sm uppercase tracking-wide">View Order</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="float-total" class="font-display text-lg font-black">₹0</span>
+        <span class="text-xs font-extrabold">Checkout →</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- =======================================================================
+       SLIDE-OVER CART DRAWER
+       ======================================================================= -->
+  <div id="cart-drawer" onclick="if(event.target===this) closeCart()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 flex justify-end">
+    <div id="cart-panel" class="w-full max-w-md h-full bg-emeraldDeep border-l border-royalGold/35 shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-royalGold/25 bg-obsidian/80 flex items-center justify-between">
+        <div>
+          <span class="font-arabic text-base text-royalGold leading-none block">طلبك</span>
+          <h2 class="font-display text-xl font-black text-warmCream tracking-wide">YOUR ROYAL ORDER</h2>
+        </div>
+        <button type="button" onclick="closeCart()" aria-label="Close Cart" class="w-9 h-9 rounded-full bg-white/5 border border-royalGold/30 text-warmCream hover:bg-royalGold hover:text-obsidian font-bold text-lg flex items-center justify-center transition">✕</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div id="drawer-scroll-body" class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Customer Delivery / Pickup Form -->
+        <div id="checkout-form-box" class="rounded-2xl bg-obsidian/60 border border-royalGold/25 p-4 space-y-3">
+          <h3 class="font-display text-sm font-bold text-royalGold uppercase tracking-wider">Delivery / Pickup Details</h3>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="mode-delivery" onclick="setOrderMode('Delivery')" class="py-2 rounded-xl text-xs font-extrabold bg-royalGold text-obsidian transition">🛵 Delivery</button>
+            <button type="button" id="mode-pickup" onclick="setOrderMode('Self Pickup')" class="py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 transition">🛍️ Self Pickup</button>
+          </div>
+
+          <input type="text" id="cust-name" oninput="clearFieldError(this)" placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-royalGold/25 text-sm text-warmCream placeholder-warmCream/45 focus:outline-none focus:border-royalGold transition" />
+          <input type="tel" id="cust-phone" oninput="clearFieldError(this)" placeholder="Mobile / WhatsApp Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-royalGold/25 text-sm text-warmCream placeholder-warmCream/45 focus:outline-none focus:border-royalGold transition" />
+          <textarea id="cust-addr" rows="2" oninput="clearFieldError(this)" placeholder="Complete Address in Mumbra / MM Valley *" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-royalGold/25 text-sm text-warmCream placeholder-warmCream/45 focus:outline-none focus:border-royalGold transition"></textarea>
+          <input type="text" id="cust-note" placeholder="Spice level / extra garlic mayo note (optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-royalGold/25 text-sm text-warmCream placeholder-warmCream/45 focus:outline-none focus:border-royalGold transition" />
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div id="drawer-checkout-footer" class="p-5 border-t border-royalGold/25 bg-obsidian/90 space-y-3">
+        <div id="checkout-error" class="hidden rounded-xl bg-crimsonSpice/20 border border-red-500/50 px-3.5 py-2 text-xs font-bold text-red-200 text-center"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-warmCream/75 font-semibold">Total Payable</span>
+          <span id="drawer-total" class="font-display text-2xl font-black text-royalGold">₹0</span>
+        </div>
+        <button type="button" onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black text-sm sm:text-base flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-royalGold/25">
+          <span>Confirm Order &amp; Generate Bill →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       CUSTOM TOAST NOTIFICATION
+       ======================================================================= -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-24 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-royalGold text-obsidian font-extrabold text-xs sm:text-sm shadow-2xl border border-yellow-200 hidden">
+    Added to cart!
+  </div>
+
+  <!-- =======================================================================
+       APPLICATION LOGIC
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const WA_NUMBER = '918433601798';
+
+      // Helper builders for menu items
+      const sh = (name, p6, p8, pr, tags = []) => ({
+        name,
+        opts: [['6 Inch', p6], ['8 Inch', p8], ['Rumali', pr]],
+        tags,
+        icon: 'wrap'
+      });
+      const one = (name, p, tags = [], icon = 'plate') => ({
+        name,
+        opts: [['Regular', p]],
+        tags,
+        icon
+      });
+      const fr = (name, veg, nonveg, tags = []) => ({
+        name,
+        opts: [['Veg', veg], ['Non-Veg', nonveg]],
+        tags,
+        icon: 'fries'
+      });
+
+      // Complete 58-item Shawarma Way Menu
+      const MENU_DATA = [
+        {
+          category: 'Shawarma',
+          arabicTitle: 'شاورما',
+          subtitle: 'Available in 6 Inch, 8 Inch & Soft Rumali Roti',
+          items: [
+            sh('Classic Shawarma', 70, 100, 120, ['Classic']),
+            sh('Veg Falafel Shawarma', 70, 100, 120, ['Veg']),
+            sh('Arabic Special Shawarma', 100, 130, 140, ['Bestseller']),
+            sh('Makhani Shawarma', 80, 120, 130, ['Creamy']),
+            sh('Peri Peri Shawarma', 80, 120, 130, ['Spicy']),
+            sh('Cheese Shawarma', 100, 140, 150, ['Cheesy']),
+            sh('Chipotle Shawarma', 90, 120, 130, ['Smoky']),
+            sh('Tikka Shawarma', 90, 130, 140, ['Desi Twist']),
+            sh('Tandoori Shawarma', 90, 130, 140, ['Smoky']),
+            sh('Cheese Chipotle Shawarma', 110, 150, 160, ['Cheesy']),
+            sh('Spicy Shawarma', 100, 140, 150, ['Spicy']),
+            sh('Double Cheese Shawarma', 120, 150, 160, ['Cheesy']),
+            sh('Shawarma Way Special', 120, 160, 170, ['Bestseller']),
+            sh('Mexican Shawarma', 120, 160, 170, ['Zesty']),
+            sh('Fiery Extra Hot Shawarma', 120, 160, 170, ['Extra Hot']),
+            sh('Tangy Shawarma', 90, 130, 140, ['Tangy']),
+            sh('BBQ Shawarma', 110, 140, 150, ['Smoky']),
+            sh('Cheese Burst Shawarma', 130, 160, 170, ['Bestseller', 'Cheesy']),
+            sh('Cheesy Fusion Shawarma', 140, 180, 190, ['Cheesy']),
+            sh('Loaded Only Chicken Shawarma', 140, 180, 190, ['High Protein']),
+            sh('Chilly Garlic Cheese', 110, 150, 160, ['Spicy']),
+            one('Add on Cheese in Shawarma', 30, ['Add-on'], 'wrap')
+          ]
+        },
+        {
+          category: 'Chicken Health Salad',
+          arabicTitle: 'سلطة الدجاج الصحية',
+          subtitle: 'High-protein flame-roasted chicken bowls with fresh greens',
+          items: [
+            one('Diet Salad', 150, ['Low Carb'], 'salad'),
+            one('Classic Salad', 160, ['Fresh'], 'salad'),
+            one('Hummus Chicken Salad', 200, ['Authentic'], 'salad'),
+            one('Mexican Salad', 170, ['Zesty'], 'salad'),
+            one('Peri Salad', 170, ['Spicy'], 'salad'),
+            one('Arabic Salad', 170, ['Authentic'], 'salad'),
+            one('Shawarma Way Salad', 180, ['Bestseller'], 'salad'),
+            one('BBQ Salad', 180, ['Smoky'], 'salad'),
+            one('Chipotle Cheese Salad', 200, ['Cheesy'], 'salad'),
+            one('Chipotle Salad', 190, ['Smoky'], 'salad'),
+            one('Double Cheese Salad', 200, ['Cheesy'], 'salad'),
+            one('Tandoori Salad', 190, ['Desi Twist'], 'salad'),
+            one('180g Chicken Protein Salad', 180, ['High Protein', 'Bestseller'], 'salad'),
+            one('Add on Extra Chicken', 40, ['High Protein'], 'salad')
+          ]
+        },
+        {
+          category: 'Shawarma Platter',
+          arabicTitle: 'طبق الشاورما',
+          subtitle: 'Royal open platters served with khubz, dips, salad & fries',
+          items: [
+            one('Hummus Chicken Platter', 260, ['Authentic'], 'plate'),
+            one('Arabic Platter', 240, ['Bestseller'], 'plate'),
+            one('Turkish Zaatar Platter', 290, ['Bestseller', 'Turkish'], 'plate'),
+            one('Peri Peri Platter', 270, ['Spicy'], 'plate'),
+            one('Cheese Chipotle Platter', 270, ['Cheesy'], 'plate'),
+            one('Mexican Platter', 290, ['Zesty'], 'plate'),
+            one('Shawarma Way Special Platter', 290, ['Bestseller'], 'plate'),
+            one('BBQ Platter', 290, ['Smoky'], 'plate'),
+            one('Double Cheese Platter', 290, ['Cheesy'], 'plate'),
+            one('Tandoori Platter', 290, ['Smoky'], 'plate'),
+            one('Tikka Platter', 290, ['Desi Twist'], 'plate'),
+            one('Butter Cheese Chicken Platter', 290, ['Rich'], 'plate'),
+            one('Chicken Tangy Platter', 290, ['Tangy'], 'plate')
+          ]
+        },
+        {
+          category: 'Fries',
+          arabicTitle: 'بطاطس مقلية',
+          subtitle: 'Crispy golden fries — available in Veg & Loaded Chicken Non-Veg',
+          items: [
+            fr('Salted Fries', 70, 130, ['Classic']),
+            fr('Peri Peri Fries', 90, 140, ['Spicy']),
+            fr('Cheesy Fries', 130, 170, ['Cheesy']),
+            fr('Mexican Fries', 140, 150, ['Zesty']),
+            fr('BBQ Fries', 140, 180, ['Smoky']),
+            fr('Cheese Chipotle Fries', 150, 190, ['Cheesy']),
+            fr('Shawarma Way Fries', 150, 190, ['Bestseller']),
+            fr('Tangy Fries', 150, 190, ['Tangy']),
+            fr('Overloaded Fries', 170, 200, ['Bestseller'])
+          ]
+        }
+      ];
+
+      const BESTSELLERS = [
+        { catIdx: 0, itemIdx: 12, desc: 'Chef’s signature overloaded wrap with secret royal sauce & garlic toum.' },
+        { catIdx: 0, itemIdx: 2, desc: 'Authentic Levantine spices, pickled crunch & velvety toum.' },
+        { catIdx: 2, itemIdx: 2, desc: 'Aromatic Turkish Zaatar crusted platter with warm bread & dips.' },
+        { catIdx: 1, itemIdx: 12, desc: '180g of lean flame-roasted Halal chicken over crisp greens.' },
+        { catIdx: 0, itemIdx: 17, desc: 'Molten double cheese pull blended with juicy spit-shaved meat.' },
+        { catIdx: 3, itemIdx: 8, desc: 'Crispy fries smothered in sauces, cheese & shawarma chicken.' }
+      ];
+
+      const MACROS = {
+        proteinSalad: {
+          protein: '46g', calories: '340 kcal', carbs: '12g', fat: '11g',
+          tip: '🏆 Fitness Champion: Our 180g Chicken Protein Salad delivers ~46g lean protein with minimal carbs—ideal post-workout or for weight management.'
+        },
+        classic6: {
+          protein: '22g', calories: '390 kcal', carbs: '38g', fat: '16g',
+          tip: '⚖️ Balanced Bite: Great everyday meal with energy-boosting warm pita, roasted Halal chicken, and fresh veggies.'
+        },
+        loadedChicken: {
+          protein: '42g', calories: '510 kcal', carbs: '34g', fat: '21g',
+          tip: '💪 Protein Packed Wrap: Double flame-roasted chicken inside a warm wrap—maximum meat-to-bread ratio.'
+        },
+        arabicPlatter: {
+          protein: '48g', calories: '680 kcal', carbs: '54g', fat: '28g',
+          tip: '🍽️ Royal Feast: Complete Levantine meal combining spit-roasted chicken, creamy hummus, fresh salad, and warm khubz.'
+        },
+        vegFalafel: {
+          protein: '14g', calories: '370 kcal', carbs: '48g', fat: '13g',
+          tip: '🌱 Plant-Powered: Rich in chickpea dietary fibre, iron, and fragrant Mediterranean herbs.'
+        }
+      };
+
+      // Application State
+      let cart = {};
+      let activeCategory = 'all';
+      let currentPage = 'home';
+      let orderMode = 'Delivery';
+      let toastTimer = null;
+      let lastOrderText = '';
+      let lastOrderId = 'SW-0000';
+      let lastReceiptDataUrl = '';
+
+      function clearFieldError(el) {
+        if (el) el.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+        const errBox = document.getElementById('checkout-error');
+        if (errBox) errBox.classList.add('hidden');
+      }
+
+      // Crisp inline SVG category emblems
+      function getCategorySvg(type) {
+        if (type === 'wrap') {
+          return `<svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#0f2f2a" stroke="#e5b94c" stroke-opacity="0.35"/>
+            <g transform="rotate(-24 24 24)">
+              <rect x="15" y="10" width="18" height="28" rx="8" fill="#e6be8a"/>
+              <path d="M16 14 Q24 8 32 14" fill="#22c55e"/>
+              <circle cx="21" cy="14" r="2.2" fill="#ef4444"/>
+              <rect x="19" y="13" width="10" height="4" rx="2" fill="#9a3412"/>
+              <path d="M14 25 H34 L32 37 C32 39 16 39 16 37 Z" fill="#f8fafc"/>
+              <rect x="14" y="27" width="20" height="3" fill="#c92a2a"/>
+            </g>
+          </svg>`;
+        }
+        if (type === 'salad') {
+          return `<svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#0f2f2a" stroke="#34d399" stroke-opacity="0.4"/>
+            <path d="M10 25 H38 A14 13 0 0 1 10 25 Z" fill="#f6efe2"/>
+            <circle cx="17" cy="23" r="4.5" fill="#16a34a"/>
+            <circle cx="24" cy="21" r="5" fill="#22c55e"/>
+            <circle cx="31" cy="23" r="4.5" fill="#15803d"/>
+            <rect x="17" y="19" width="8" height="3.5" rx="1.5" transform="rotate(-15 21 20)" fill="#b45309"/>
+            <rect x="24" y="18" width="8" height="3.5" rx="1.5" transform="rotate(15 28 20)" fill="#9a3412"/>
+            <circle cx="23" cy="17" r="2" fill="#ef4444"/>
+          </svg>`;
+        }
+        if (type === 'plate') {
+          return `<svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="14" fill="#0f2f2a" stroke="#e5b94c" stroke-opacity="0.45"/>
+            <ellipse cx="24" cy="26" rx="17" ry="11" fill="#f6efe2" stroke="#e5b94c" stroke-width="1.5"/>
+            <ellipse cx="18" cy="26" rx="6" ry="4.5" fill="#e6be8a"/>
+            <rect x="18" y="21" width="12" height="3" rx="1.5" fill="#9a3412"/>
+            <rect x="19" y="25" width="11" height="3" rx="1.5" fill="#b45309"/>
+            <circle cx="33" cy="25" r="3" fill="#fde047"/>
+            <circle cx="31" cy="21" r="2.2" fill="#22c55e"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="14" fill="#0f2f2a" stroke="#f59e0b" stroke-opacity="0.45"/>
+          <rect x="16" y="12" width="3" height="16" rx="1" transform="rotate(-10 17 20)" fill="#facc15"/>
+          <rect x="21" y="10" width="3" height="18" rx="1" fill="#fde047"/>
+          <rect x="26" y="11" width="3" height="17" rx="1" transform="rotate(8 27 20)" fill="#facc15"/>
+          <rect x="30" y="14" width="3" height="14" rx="1" transform="rotate(18 31 20)" fill="#eab308"/>
+          <path d="M14 23 H34 L31 38 H17 Z" fill="#c92a2a"/>
+          <circle cx="24" cy="31" r="3" fill="#e5b94c"/>
+        </svg>`;
+      }
+
+      function renderTags(tags) {
+        if (!tags || !tags.length) return '';
+        return tags.map(t => {
+          let cls = 'bg-royalGold/15 text-royalGold border-royalGold/30';
+          if (t === 'Bestseller') cls = 'bg-royalGold text-obsidian border-royalGold';
+          else if (t === 'Spicy' || t === 'Extra Hot') cls = 'bg-crimsonSpice/25 text-red-300 border-red-500/40';
+          else if (t === 'Veg' || t === 'High Protein' || t === 'Low Carb') cls = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+          return `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${cls}">${t}</span>`;
+        }).join(' ');
+      }
+
+      function updateLiveStatus() {
+        try {
+          const now = new Date();
+          const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+          const istDate = new Date(utcMs + (5.5 * 3600000));
+          const hour = istDate.getHours();
+          const isOpen = hour >= 16 && hour < 24;
+          const dot = document.getElementById('live-status-dot');
+          const txt = document.getElementById('live-status-text');
+          if (dot && txt) {
+            if (isOpen) {
+              dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+              txt.textContent = 'Open Now • Till 12:00 AM IST';
+            } else {
+              dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+              txt.textContent = 'Opens 4:00 PM – 12:00 AM IST';
+            }
+          }
+        } catch (err) {
+          // Fallback to default badge text
+        }
+      }
+
+      function renderBestsellers() {
+        const rail = document.getElementById('bestseller-rail');
+        if (!rail) return;
+
+        rail.innerHTML = BESTSELLERS.map(b => {
+          const item = MENU_DATA[b.catIdx].items[b.itemIdx];
+          const basePrice = item.opts[0][1];
+          return `
+            <div class="snap-start shrink-0 w-[265px] sm:w-[290px] rounded-2xl bg-gradient-to-b from-emeraldCard to-obsidian border border-royalGold/30 p-5 flex flex-col justify-between gap-4 hover:border-royalGold transition">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  ${getCategorySvg(item.icon)}
+                  <span class="px-2.5 py-1 rounded-full bg-royalGold text-obsidian text-[10px] font-black uppercase tracking-wider">★ Bestseller</span>
+                </div>
+                <h3 class="font-display font-bold text-base text-warmCream leading-snug">${item.name}</h3>
+                <p class="text-xs text-warmCream/65 mt-1.5 leading-relaxed">${b.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-royalGold/15">
+                <div>
+                  <span class="block text-[10px] uppercase text-warmCream/50">${item.opts.length > 1 ? 'Starts at' : 'Full Portion'}</span>
+                  <span class="font-display text-lg font-black text-royalGold">₹${basePrice}</span>
+                </div>
+                <button type="button" onclick="window.swAddDirect(${b.catIdx}, ${b.itemIdx}, 0)" class="px-4 py-2 rounded-xl bg-royalGold text-obsidian font-extrabold text-xs hover:brightness-110 active:scale-95 transition">+ Quick Add</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderMenu() {
+        const container = document.getElementById('menu-container');
+        if (!container) return;
+        const query = (document.getElementById('menu-search')?.value || '').trim().toLowerCase();
+        let html = '';
+        let totalMatches = 0;
+
+        MENU_DATA.forEach((section, cIdx) => {
+          if (activeCategory !== 'all' && activeCategory !== section.category) return;
+
+          const matched = section.items
+            .map((item, iIdx) => ({ item, iIdx }))
+            .filter(({ item }) => {
+              if (!query) return true;
+              const hay = (item.name + ' ' + section.category + ' ' + item.tags.join(' ')).toLowerCase();
+              return hay.includes(query);
+            });
+
+          if (!matched.length) return;
+          totalMatches += matched.length;
+
+          html += `
+            <div class="menu-section-block">
+              <div class="flex flex-wrap items-end justify-between gap-2 mb-5 pb-3 border-b border-royalGold/25">
+                <div>
+                  <span class="font-arabic text-lg text-royalGold/90 block leading-none mb-1">${section.arabicTitle}</span>
+                  <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-warmCream">${section.category}</h3>
+                </div>
+                <span class="text-xs text-warmCream/60">${section.subtitle}</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          `;
+
+          matched.forEach(({ item, iIdx }) => {
+            const selectId = `opt_${cIdx}_${iIdx}`;
+            const isSingle = item.opts.length === 1;
+
+            html += `
+              <div class="rounded-2xl bg-emeraldCard/85 border border-royalGold/20 hover:border-royalGold/60 p-4 flex flex-col justify-between gap-4 transition-all shadow-md shadow-black/30">
+                <div class="flex items-start gap-3">
+                  ${getCategorySvg(item.icon)}
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap gap-1 mb-1">${renderTags(item.tags)}</div>
+                    <h4 class="font-bold text-sm sm:text-base text-warmCream leading-snug">${item.name}</h4>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2 border-t border-royalGold/10">
+                  ${isSingle
+                    ? `<div class="flex-1 font-display text-lg font-black text-royalGold">₹${item.opts[0][1]}</div>`
+                    : `<select id="${selectId}" aria-label="Select size for ${item.name}" class="flex-1 min-w-0 bg-obsidian border border-royalGold/35 rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold text-warmCream focus:outline-none focus:border-royalGold">
+                        ${item.opts.map((o, oIdx) => `<option value="${oIdx}">${o[0]} — ₹${o[1]}</option>`).join('')}
+                       </select>`
+                  }
+                  <button type="button" onclick="window.swAddFromMenu(${cIdx}, ${iIdx})" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-extrabold text-xs sm:text-sm hover:brightness-110 active:scale-95 transition">
+                    + Add
+                  </button>
+                </div>
+              </div>
+            `;
+          });
+
+          html += `</div></div>`;
+        });
+
+        if (totalMatches === 0) {
+          html = `
+            <div class="rounded-3xl bg-emeraldCard/70 border border-royalGold/25 p-10 text-center">
+              <div class="text-4xl mb-3">🔍</div>
+              <h3 class="font-display text-xl font-bold text-royalGold mb-1">No Matching Dishes Found</h3>
+              <p class="text-sm text-warmCream/70 mb-4">Try searching for "Cheese", "Arabic", "Platter", "Salad", or "Fries".</p>
+              <button type="button" onclick="document.getElementById('menu-search').value=''; window.setCategory('all');" class="px-5 py-2 rounded-full bg-royalGold text-obsidian font-extrabold text-xs">Reset Filters</button>
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+      }
+
+      function setCategory(cat) {
+        activeCategory = cat;
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-cat') === cat;
+          btn.className = isMatch
+            ? 'cat-btn shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold bg-royalGold text-obsidian transition'
+            : 'cat-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 hover:border-royalGold transition';
+        });
+        renderMenu();
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      }
+
+      function addItem(catIdx, itemIdx, optIdx) {
+        const item = MENU_DATA[catIdx].items[itemIdx];
+        const opt = item.opts[optIdx] || item.opts[0];
+        const key = `${item.name}||${opt[0]}`;
+
+        if (cart[key]) {
+          cart[key].qty += 1;
+        } else {
+          cart[key] = {
+            name: item.name,
+            variant: item.opts.length > 1 ? opt[0] : '',
+            price: opt[1],
+            qty: 1
+          };
+        }
+
+        updateCartUI();
+
+        const hBtn = document.getElementById('header-cart-btn');
+        if (hBtn) {
+          hBtn.classList.remove('cart-pop');
+          void hBtn.offsetWidth;
+          hBtn.classList.add('cart-pop');
+        }
+
+        showToast(`Added ${item.name}${item.opts.length > 1 ? ' (' + opt[0] + ')' : ''}!`);
+      }
+
+      function addFromMenu(catIdx, itemIdx) {
+        const sel = document.getElementById(`opt_${catIdx}_${itemIdx}`);
+        const optIdx = sel ? parseInt(sel.value, 10) : 0;
+        addItem(catIdx, itemIdx, optIdx);
+      }
+
+      function changeQty(key, delta) {
+        if (!cart[key]) return;
+        cart[key].qty += delta;
+        if (cart[key].qty <= 0) delete cart[key];
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        const keys = Object.keys(cart);
+        let total = 0;
+        let count = 0;
+        let itemsHtml = '';
+
+        keys.forEach(k => {
+          const it = cart[k];
+          const sub = it.price * it.qty;
+          total += sub;
+          count += it.qty;
+          const safeKey = k.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+          itemsHtml += `
+            <div class="rounded-2xl bg-emeraldCard/90 border border-royalGold/20 p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-sm text-warmCream leading-tight">${it.name}</div>
+                ${it.variant ? `<div class="text-[11px] text-royalGold/90 font-semibold mt-0.5">${it.variant} • ₹${it.price} each</div>` : `<div class="text-[11px] text-warmCream/60 mt-0.5">₹${it.price} each</div>`}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="window.swChangeQty('${safeKey}', -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-full bg-obsidian border border-royalGold/50 text-royalGold font-black flex items-center justify-center hover:bg-royalGold hover:text-obsidian transition">−</button>
+                <span class="w-5 text-center text-sm font-extrabold">${it.qty}</span>
+                <button type="button" onclick="window.swChangeQty('${safeKey}', 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-full bg-obsidian border border-royalGold/50 text-royalGold font-black flex items-center justify-center hover:bg-royalGold hover:text-obsidian transition">+</button>
+              </div>
+              <div class="font-display font-extrabold text-sm text-royalGold min-w-[52px] text-right">₹${sub}</div>
+            </div>
+          `;
+        });
+
+        const listEl = document.getElementById('cart-items-list');
+        if (listEl) {
+          listEl.innerHTML = itemsHtml || `
+            <div class="rounded-2xl bg-obsidian/50 border border-royalGold/15 p-8 text-center">
+              <div class="text-3xl mb-2">🌯</div>
+              <p class="text-sm text-warmCream/70 font-semibold">Your royal cart is empty.</p>
+              <p class="text-xs text-warmCream/45 mt-1">Tap "+ Add" on any Shawarma, Salad, Platter or Fries to begin.</p>
+            </div>
+          `;
+        }
+
+        const headerCount = document.getElementById('header-cart-count');
+        if (headerCount) headerCount.textContent = count;
+
+        const drawerTotal = document.getElementById('drawer-total');
+        if (drawerTotal) drawerTotal.textContent = '₹' + total;
+
+        const floatBar = document.getElementById('floating-cart-bar');
+        if (floatBar) {
+          if (count > 0 && currentPage !== 'order-confirm') {
+            document.getElementById('float-count').textContent = count;
+            document.getElementById('float-total').textContent = '₹' + total;
+            floatBar.classList.remove('hidden');
+          } else {
+            floatBar.classList.add('hidden');
+          }
+        }
+      }
+
+      function openCart() {
+        const drawer = document.getElementById('cart-drawer');
+        if (!drawer) return;
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('opacity-0');
+          drawer.classList.add('open');
+        });
+      }
+
+      function closeCart() {
+        const drawer = document.getElementById('cart-drawer');
+        if (!drawer) return;
+        drawer.classList.remove('open');
+        drawer.classList.add('opacity-0');
+        setTimeout(() => drawer.classList.add('hidden'), 260);
+      }
+
+      function editOrderAgain() {
+        switchPage('home');
+        openCart();
+      }
+
+      function copyOrderText() {
+        if (!lastOrderText) return;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = lastOrderText;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Order copied! Paste it in WhatsApp.');
+        } catch (err) {
+          showToast('Tap "Send Complete Order on WhatsApp" above.');
+        }
+      }
+
+      function copyWaNumber() {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = '+91 8433601798';
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied +91 8433601798!');
+        } catch (err) {
+          showToast('WhatsApp Number: +91 8433601798');
+        }
+      }
+
+      // Draw a branded Royal Order Receipt PNG onto an offscreen canvas
+      function generateReceiptPng(order) {
+        const W = 760;
+        const pad = 42;
+        const wrapLines = (ctx, text, maxW) => {
+          const words = String(text || '').split(' ');
+          const lines = [];
+          let cur = '';
+          words.forEach(w => {
+            const test = cur ? cur + ' ' + w : w;
+            if (ctx.measureText(test).width > maxW && cur) {
+              lines.push(cur);
+              cur = w;
+            } else {
+              cur = test;
+            }
+          });
+          if (cur) lines.push(cur);
+          return lines.length ? lines : [''];
+        };
+
+        const tmp = document.createElement('canvas').getContext('2d');
+        tmp.font = '600 21px "Plus Jakarta Sans", sans-serif';
+        const addrLines = order.addr ? wrapLines(tmp, (order.mode === 'Delivery' ? 'Address: ' : 'Pickup: ') + order.addr, W - pad * 2 - 40) : [];
+        const noteLines = order.note ? wrapLines(tmp, 'Note: ' + order.note, W - pad * 2 - 40) : [];
+
+        const itemBlockH = order.items.length * 64;
+        const custBlockH = 110 + addrLines.length * 28 + noteLines.length * 28;
+        const H = 290 + itemBlockH + 115 + custBlockH + 95;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Emerald-to-Obsidian Royal Backdrop
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#0a221f');
+        grad.addColorStop(0.55, '#071412');
+        grad.addColorStop(1, '#060c0b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer Double Gold Frame
+        ctx.strokeStyle = '#e5b94c';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(16, 16, W - 32, H - 32);
+        ctx.strokeStyle = 'rgba(229, 185, 76, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(26, 26, W - 52, H - 52);
+
+        // Header Brand
+        let y = 84;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#e5b94c';
+        ctx.font = '900 40px Georgia, serif';
+        ctx.fillText('SHAWARMA WAY', W / 2, y);
+
+        y += 32;
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = '700 18px sans-serif';
+        ctx.fillText('100% ZABIHA HALAL  •  MM VALLEY, MUMBRA', W / 2, y);
+
+        y += 30;
+        ctx.fillStyle = 'rgba(246, 239, 226, 0.72)';
+        ctx.font = '600 17px sans-serif';
+        ctx.fillText('WhatsApp: +91 8433601798', W / 2, y);
+
+        // Gold Divider
+        y += 28;
+        ctx.strokeStyle = 'rgba(229, 185, 76, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad, y);
+        ctx.lineTo(W - pad, y);
+        ctx.stroke();
+
+        // Order ID, Timestamp & Mode Row
+        y += 38;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#e5b94c';
+        ctx.font = '800 24px sans-serif';
+        ctx.fillText('ORDER ' + order.orderId, pad, y);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#f6efe2';
+        ctx.font = '700 19px sans-serif';
+        ctx.fillText(order.mode === 'Delivery' ? 'DELIVERY ORDER' : 'SELF PICKUP', W - pad, y);
+
+        y += 28;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(246, 239, 226, 0.65)';
+        ctx.font = '600 16px sans-serif';
+        ctx.fillText(order.timeStr, pad, y);
+
+        // Items Header Divider
+        y += 24;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(pad, y);
+        ctx.lineTo(W - pad, y);
+        ctx.stroke();
+
+        // Itemized Lines
+        y += 36;
+        order.items.forEach((it, idx) => {
+          const sub = it.price * it.qty;
+          const label = `${idx + 1}. ${it.name}${it.variant ? ' (' + it.variant + ')' : ''}`;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#f6efe2';
+          ctx.font = '700 21px sans-serif';
+          ctx.fillText(label.length > 40 ? label.slice(0, 39) + '…' : label, pad, y);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#e5b94c';
+          ctx.font = '800 22px sans-serif';
+          ctx.fillText('₹' + sub, W - pad, y);
+
+          y += 24;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = 'rgba(246, 239, 226, 0.62)';
+          ctx.font = '500 16px sans-serif';
+          ctx.fillText(`   Qty: ${it.qty} × ₹${it.price}`, pad, y);
+
+          y += 40;
+        });
+
+        // Grand Total Box
+        ctx.fillStyle = 'rgba(229, 185, 76, 0.14)';
+        ctx.fillRect(pad, y - 12, W - pad * 2, 74);
+        ctx.strokeStyle = '#e5b94c';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad, y - 12, W - pad * 2, 74);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f6efe2';
+        ctx.font = '800 23px sans-serif';
+        ctx.fillText(`GRAND TOTAL (${order.totalQty} ${order.totalQty === 1 ? 'ITEM' : 'ITEMS'})`, pad + 20, y + 34);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#e5b94c';
+        ctx.font = '900 32px Georgia, serif';
+        ctx.fillText('₹' + order.total, W - pad - 20, y + 36);
+
+        y += 98;
+
+        // Customer Details Box
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fillRect(pad, y - 12, W - pad * 2, custBlockH - 12);
+        ctx.strokeStyle = 'rgba(229, 185, 76, 0.25)';
+        ctx.strokeRect(pad, y - 12, W - pad * 2, custBlockH - 12);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#e5b94c';
+        ctx.font = '800 18px sans-serif';
+        ctx.fillText('CUSTOMER DETAILS', pad + 20, y + 18);
+
+        y += 48;
+        ctx.fillStyle = '#f6efe2';
+        ctx.font = '600 20px sans-serif';
+        ctx.fillText(`Name: ${order.name}`, pad + 20, y);
+        y += 30;
+        ctx.fillText(`Phone: ${order.phone}`, pad + 20, y);
+
+        addrLines.forEach(line => {
+          y += 28;
+          ctx.fillText(line, pad + 20, y);
+        });
+        noteLines.forEach(line => {
+          y += 28;
+          ctx.fillStyle = '#fde68a';
+          ctx.fillText(line, pad + 20, y);
+        });
+
+        // Footer Thank You
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(229, 185, 76, 0.85)';
+        ctx.font = '700 17px sans-serif';
+        ctx.fillText('JazakAllah Khair for ordering from Shawarma Way!', W / 2, H - 46);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mime = parts[0].match(/:(.*?);/)[1];
+        const bin = atob(parts[1]);
+        const len = bin.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      function downloadReceiptImage() {
+        if (!lastReceiptDataUrl) return;
+        try {
+          const blob = dataUrlToBlob(lastReceiptDataUrl);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `ShawarmaWay-${lastOrderId.replace('#', '')}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('Order bill PNG saved!');
+        } catch (err) {
+          showToast('Long-press the bill image above to save it.');
+        }
+      }
+
+      async function prepareBillImageForWhatsApp() {
+        if (!lastReceiptDataUrl) return;
+        try {
+          const blob = dataUrlToBlob(lastReceiptDataUrl);
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast('Bill image copied! Paste it in WhatsApp.');
+            return;
+          }
+        } catch (err) {
+          // Fallback to download if clipboard image write is blocked
+        }
+        downloadReceiptImage();
+      }
+
+      async function shareReceiptImage() {
+        if (!lastReceiptDataUrl) return;
+        try {
+          const blob = dataUrlToBlob(lastReceiptDataUrl);
+          const file = new File([blob], `ShawarmaWay-${lastOrderId.replace('#', '')}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: `Shawarma Way Order ${lastOrderId}`,
+              text: lastOrderText,
+              files: [file]
+            });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        downloadReceiptImage();
+      }
+
+      function setOrderMode(mode) {
+        orderMode = mode;
+        const delBtn = document.getElementById('mode-delivery');
+        const pickBtn = document.getElementById('mode-pickup');
+        const addrInput = document.getElementById('cust-addr');
+        clearFieldError(addrInput);
+
+        if (mode === 'Delivery') {
+          delBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-royalGold text-obsidian transition';
+          pickBtn.className = 'py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 transition';
+          addrInput.placeholder = 'Complete Address in Mumbra / MM Valley *';
+        } else {
+          pickBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-royalGold text-obsidian transition';
+          delBtn.className = 'py-2 rounded-xl text-xs font-bold bg-emeraldCard text-warmCream/80 border border-royalGold/25 transition';
+          addrInput.placeholder = 'Pickup Time (e.g. In 20 mins) — MM Valley Shop';
+        }
+      }
+
+      function sendWhatsAppOrder() {
+        const keys = Object.keys(cart);
+        const errBox = document.getElementById('checkout-error');
+
+        if (!keys.length) {
+          if (errBox) {
+            errBox.textContent = 'Your cart is empty! Please add items from the menu first.';
+            errBox.classList.remove('hidden');
+          }
+          showToast('Please add at least one item to your cart!');
+          return;
+        }
+
+        const nameEl = document.getElementById('cust-name');
+        const phoneEl = document.getElementById('cust-phone');
+        const addrEl = document.getElementById('cust-addr');
+        const noteEl = document.getElementById('cust-note');
+
+        const name = nameEl.value.trim();
+        const phone = phoneEl.value.trim();
+        const addr = addrEl.value.trim();
+        const note = noteEl.value.trim();
+
+        const missing = [];
+        if (!name) missing.push(nameEl);
+        if (!phone) missing.push(phoneEl);
+        if (orderMode === 'Delivery' && !addr) missing.push(addrEl);
+
+        if (missing.length > 0) {
+          missing.forEach(el => el.classList.add('border-red-500', 'ring-1', 'ring-red-500'));
+          missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          missing[0].focus();
+          const msgTxt = orderMode === 'Delivery'
+            ? 'Please enter your Name, Mobile Number & Delivery Address.'
+            : 'Please enter your Name & Mobile Number.';
+          if (errBox) {
+            errBox.textContent = msgTxt;
+            errBox.classList.remove('hidden');
+          }
+          showToast(msgTxt);
+          return;
+        }
+
+        if (errBox) errBox.classList.add('hidden');
+
+        const orderId = '#SW-' + Math.floor(1000 + Math.random() * 9000);
+        let timeStr = '';
+        try {
+          timeStr = new Date().toLocaleString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          });
+        } catch (err) {
+          timeStr = new Date().toLocaleTimeString();
+        }
+
+        let total = 0;
+        let totalQty = 0;
+        const orderItems = [];
+
+        let msg = '*🧾 NEW ORDER — SHAWARMA WAY*\n';
+        msg += `*Order ID:* ${orderId}\n`;
+        msg += `*Date & Time:* ${timeStr}\n`;
+        msg += `*Order Type:* ${orderMode === 'Delivery' ? '🛵 Delivery' : '🛍️ Self Pickup'}\n`;
+        msg += '--------------------------------\n';
+        msg += '*ORDER ITEMS:*\n';
+
+        keys.forEach((k, idx) => {
+          const it = cart[k];
+          const sub = it.price * it.qty;
+          total += sub;
+          totalQty += it.qty;
+          orderItems.push(it);
+          const variantLabel = it.variant ? ` (${it.variant})` : '';
+
+          msg += `${idx + 1}. *${it.name}*${variantLabel}\n`;
+          msg += `   Qty: ${it.qty} × ₹${it.price} = *₹${sub}*\n`;
+        });
+
+        msg += '--------------------------------\n';
+        msg += `*Total Items:* ${totalQty}\n`;
+        msg += `*GRAND TOTAL:* *₹${total}*\n`;
+        msg += '--------------------------------\n';
+        msg += '*CUSTOMER DETAILS:*\n';
+        msg += `*Name:* ${name}\n`;
+        msg += `*Phone:* ${phone}\n`;
+        if (addr) msg += `*${orderMode === 'Delivery' ? 'Address' : 'Pickup Time/Note'}:* ${addr}\n`;
+        if (note) msg += `*Cooking Note:* ${note}\n`;
+        msg += '--------------------------------\n';
+        msg += '_Sent via Shawarma Way Digital Menu (MM Valley, Mumbra)_';
+
+        lastOrderText = msg;
+        lastOrderId = orderId;
+
+        // Generate branded PNG order receipt
+        lastReceiptDataUrl = generateReceiptPng({
+          orderId,
+          timeStr,
+          mode: orderMode,
+          items: orderItems,
+          totalQty,
+          total,
+          name,
+          phone,
+          addr,
+          note
+        });
+
+        const waTextUrl = `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(msg)}`;
+        document.getElementById('receipt-order-id').textContent = orderId;
+        document.getElementById('receipt-preview-img').src = lastReceiptDataUrl;
+        document.getElementById('wa-direct-link').setAttribute('href', waTextUrl);
+        document.getElementById('wa-img-link').setAttribute('href', waTextUrl);
+
+        closeCart();
+        switchPage('order-confirm');
+        showToast(`Order ${orderId} confirmed! Ready to send on WhatsApp.`);
+      }
+
+      function switchPage(page) {
+        const validPages = ['home', 'nutrition', 'order-confirm'];
+        const target = validPages.includes(page) ? page : 'home';
+        currentPage = target;
+
+        document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+        const activeEl = document.getElementById('page-' + target);
+        if (activeEl) activeEl.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          const isMatch = btn.getAttribute('data-nav') === target;
+          const isMobileBar = btn.closest('.lg\\:hidden') !== null;
+          if (isMobileBar) {
+            btn.className = isMatch
+              ? 'nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition text-obsidian bg-royalGold'
+              : 'nav-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition text-warmCream/80 bg-white/5 border border-royalGold/20';
+          } else {
+            btn.className = isMatch
+              ? 'nav-pill px-3.5 py-2 rounded-full transition-colors text-royalGold bg-royalGold/15'
+              : 'nav-pill px-3.5 py-2 rounded-full transition-colors text-warmCream/80 hover:text-royalGold';
+          }
+        });
+
+        updateCartUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showMacros(key) {
+        const data = MACROS[key] || MACROS.proteinSalad;
+        const display = document.getElementById('macro-display');
+        const tip = document.getElementById('macro-tip');
+
+        document.querySelectorAll('.macro-tab').forEach(btn => {
+          const isMatch = btn.getAttribute('data-macro') === key;
+          btn.className = isMatch
+            ? 'macro-tab px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-royalGold text-obsidian transition'
+            : 'macro-tab px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-obsidian/70 text-warmCream/80 border border-royalGold/25 transition';
+        });
+
+        if (display) {
+          display.innerHTML = `
+            <div class="rounded-2xl bg-obsidian/70 border border-royalGold/25 p-4 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-warmCream/60 font-bold">Protein</div>
+              <div class="font-display text-2xl font-black text-emerald-400 mt-1">${data.protein}</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/70 border border-royalGold/25 p-4 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-warmCream/60 font-bold">Energy</div>
+              <div class="font-display text-2xl font-black text-royalGold mt-1">${data.calories}</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/70 border border-royalGold/25 p-4 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-warmCream/60 font-bold">Carbs</div>
+              <div class="font-display text-2xl font-black text-warmCream mt-1">${data.carbs}</div>
+            </div>
+            <div class="rounded-2xl bg-obsidian/70 border border-royalGold/25 p-4 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-warmCream/60 font-bold">Fats</div>
+              <div class="font-display text-2xl font-black text-amber-300 mt-1">${data.fat}</div>
+            </div>
+          `;
+        }
+
+        if (tip) tip.textContent = data.tip;
+      }
+
+      function initScrollReveal() {
+        const items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(el => el.classList.add('visible'));
+          return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        items.forEach(el => observer.observe(el));
+      }
+
+      // Expose global handlers for inline HTML actions
+      window.switchPage = switchPage;
+      window.setCategory = setCategory;
+      window.renderMenu = renderMenu;
+      window.swAddDirect = addItem;
+      window.swAddFromMenu = addFromMenu;
+      window.swChangeQty = changeQty;
+      window.openCart = openCart;
+      window.closeCart = closeCart;
+      window.setOrderMode = setOrderMode;
+      window.sendWhatsAppOrder = sendWhatsAppOrder;
+      window.clearFieldError = clearFieldError;
+      window.copyOrderText = copyOrderText;
+      window.editOrderAgain = editOrderAgain;
+      window.copyWaNumber = copyWaNumber;
+      window.downloadReceiptImage = downloadReceiptImage;
+      window.prepareBillImageForWhatsApp = prepareBillImageForWhatsApp;
+      window.shareReceiptImage = shareReceiptImage;
+      window.showMacros = showMacros;
+
+      function init() {
+        updateLiveStatus();
+        renderBestsellers();
+        renderMenu();
+        updateCartUI();
+        showMacros('proteinSalad');
+        initScrollReveal();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
