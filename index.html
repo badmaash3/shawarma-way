@@ -51,7 +51,7 @@
     body {
       background-color: #060D0C;
       color: #F7F1E5;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* Subtle Islamic 8-Point Star (Rub el Hizb) Pattern from Original Theme */
@@ -180,13 +180,13 @@
       100% { transform: scale(1); }
     }
 
-    /* Page Fade */
+    /* Page Fade (Opacity only so sticky menu sidebar stays unblocked) */
     .view-fade {
       animation: viewFade 0.36s ease both;
     }
     @keyframes viewFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* Authentic Veg / Non-Veg Square Indicator */
@@ -526,7 +526,7 @@
       <div class="flex items-start gap-2.5 sm:gap-5">
 
         <!-- LEFT SIDE PANE FOR MENU CATEGORIES -->
-        <aside aria-label="Menu Categories" class="w-[82px] sm:w-[220px] md:w-[245px] shrink-0 sticky top-[102px] sm:top-[74px] z-20">
+        <aside aria-label="Menu Categories" class="w-[82px] sm:w-[220px] md:w-[245px] shrink-0 sticky top-[102px] sm:top-[74px] z-20 max-h-[calc(100dvh-116px)] sm:max-h-[calc(100dvh-90px)] overflow-y-auto no-scrollbar touch-pan-y">
           <div class="rounded-2xl bg-emeraldDeep/95 border border-royalGold/30 shadow-xl shadow-black/50 overflow-hidden">
             <!-- Sidebar Header -->
             <div class="px-2 sm:px-4 py-3 bg-gradient-to-r from-royalGold to-amber-500 text-obsidian text-center sm:text-left">
@@ -782,7 +782,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="float-total" class="font-display text-lg font-black">₹0</span>
-        <span class="text-xs font-extrabold bg-obsidian/15 px-3 py-1 rounded-full">Checkout &rarr;</span>
+        <span id="float-cta" class="text-xs font-extrabold bg-obsidian/15 px-3 py-1 rounded-full">Checkout &rarr;</span>
       </div>
     </button>
   </div>
@@ -823,12 +823,23 @@
 
       <!-- Drawer Footer -->
       <div class="p-4 sm:p-5 border-t border-royalGold/25 bg-obsidian/90 space-y-3">
+        <!-- Minimum Order ₹399 Live Progress Bar -->
+        <div id="min-order-box" class="rounded-xl bg-emeraldCard/85 border border-royalGold/25 px-3.5 py-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+            <span id="min-order-msg" class="text-goldSoft">Add ₹399 more (Min. order ₹399)</span>
+            <span id="min-order-pct" class="text-royalGold shrink-0">₹0 / ₹399</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-obsidian overflow-hidden">
+            <div id="min-order-bar" class="h-full rounded-full bg-gradient-to-r from-royalGold to-amber-400 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
         <div id="checkout-error" class="hidden rounded-xl bg-crimsonOffer/20 border border-red-500/50 px-3.5 py-2 text-xs font-bold text-red-200 text-center"></div>
         <div class="flex items-center justify-between">
           <span class="text-sm text-warmCream/75 font-semibold">Total Payable</span>
           <span id="drawer-total" class="font-display text-2xl font-black text-royalGold">₹0</span>
         </div>
-        <button type="button" onclick="confirmOrder()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black text-sm sm:text-base hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-royalGold/25">
+        <button id="confirm-order-btn" type="button" onclick="confirmOrder()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black text-sm sm:text-base hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-royalGold/25">
           Confirm Order &amp; Generate Bill &rarr;
         </button>
       </div>
@@ -850,6 +861,7 @@
       'use strict';
 
       const WA_NUMBER = '918433601798';
+      const MIN_ORDER_AMOUNT = 399;
 
       // Item builders
       const sh = (name, p6, p8, pr, tags = [], isVeg = false) => ({
@@ -1305,11 +1317,58 @@
         const dt = document.getElementById('drawer-total');
         if (dt) dt.textContent = '₹' + total;
 
+        // Update Minimum Order ₹399 Progress Indicator
+        const remaining = Math.max(0, MIN_ORDER_AMOUNT - total);
+        const pct = Math.min(100, Math.round((total / MIN_ORDER_AMOUNT) * 100));
+        const minBox = document.getElementById('min-order-box');
+        const minMsg = document.getElementById('min-order-msg');
+        const minPct = document.getElementById('min-order-pct');
+        const minBar = document.getElementById('min-order-bar');
+        const confirmBtn = document.getElementById('confirm-order-btn');
+
+        if (minBox && minMsg && minPct && minBar) {
+          if (remaining > 0) {
+            minBox.className = 'rounded-xl bg-emeraldCard/85 border border-royalGold/25 px-3.5 py-2.5 space-y-1.5';
+            minMsg.className = 'text-goldSoft';
+            minMsg.textContent = `Add ₹${remaining} more for min. order of ₹${MIN_ORDER_AMOUNT}`;
+            minPct.className = 'text-royalGold shrink-0';
+            minPct.textContent = `₹${total} / ₹${MIN_ORDER_AMOUNT}`;
+            minBar.className = 'h-full rounded-full bg-gradient-to-r from-royalGold to-amber-400 transition-all duration-300';
+            minBar.style.width = pct + '%';
+          } else {
+            minBox.className = 'rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-2.5 space-y-1.5';
+            minMsg.className = 'text-emerald-300';
+            minMsg.textContent = `✓ Minimum order ₹${MIN_ORDER_AMOUNT} unlocked!`;
+            minPct.className = 'text-emerald-300 shrink-0';
+            minPct.textContent = 'Ready';
+            minBar.className = 'h-full rounded-full bg-emerald-400 transition-all duration-300';
+            minBar.style.width = '100%';
+          }
+        }
+
+        if (confirmBtn) {
+          if (remaining > 0) {
+            confirmBtn.textContent = `Add ₹${remaining} More (Min. ₹${MIN_ORDER_AMOUNT})`;
+            confirmBtn.className = 'w-full py-3.5 rounded-full bg-emeraldCard border border-royalGold/35 text-royalGold/80 font-extrabold text-sm sm:text-base transition';
+          } else {
+            confirmBtn.textContent = 'Confirm Order & Generate Bill →';
+            confirmBtn.className = 'w-full py-3.5 rounded-full bg-gradient-to-r from-royalGold to-amber-500 text-obsidian font-black text-sm sm:text-base hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-royalGold/25';
+            const errBox = document.getElementById('checkout-error');
+            if (errBox && errBox.textContent.includes('₹' + MIN_ORDER_AMOUNT)) {
+              errBox.classList.add('hidden');
+            }
+          }
+        }
+
         const floatBar = document.getElementById('floating-cart-bar');
         if (floatBar) {
           if (count > 0 && currentPage !== 'order-confirm') {
             document.getElementById('float-count').textContent = count;
             document.getElementById('float-total').textContent = '₹' + total;
+            const floatCta = document.getElementById('float-cta');
+            if (floatCta) {
+              floatCta.textContent = remaining > 0 ? `+₹${remaining} for Min ₹${MIN_ORDER_AMOUNT}` : 'Checkout →';
+            }
             floatBar.classList.remove('hidden');
           } else {
             floatBar.classList.add('hidden');
@@ -1522,6 +1581,19 @@
             errBox.classList.remove('hidden');
           }
           showToast('Add at least one dish first');
+          return;
+        }
+
+        // Enforce ₹399 Minimum Order Amount
+        const cartTotal = keys.reduce((sum, k) => sum + (cart[k].price * cart[k].qty), 0);
+        if (cartTotal < MIN_ORDER_AMOUNT) {
+          const shortBy = MIN_ORDER_AMOUNT - cartTotal;
+          const minErr = `Minimum order is ₹${MIN_ORDER_AMOUNT}. Please add items worth ₹${shortBy} more to confirm.`;
+          if (errBox) {
+            errBox.textContent = minErr;
+            errBox.classList.remove('hidden');
+          }
+          showToast(`Min. order ₹${MIN_ORDER_AMOUNT} — add ₹${shortBy} more`);
           return;
         }
 
